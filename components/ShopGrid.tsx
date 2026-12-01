@@ -22,7 +22,7 @@ export function ShopGrid() {
 
   return (
     <>
-      <div className="sticky top-[6.3rem] z-20 -mx-4 mt-10 flex flex-col gap-3 border-y border-line bg-paper/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:-mx-10 lg:px-10">
+      <div className="z-20 -mx-4 mt-8 sm:sticky sm:top-[calc(6rem+1px)] sm:mt-10 flex flex-col gap-3 border-y border-line bg-paper/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:-mx-10 lg:px-10">
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5" role="group" aria-label="Filter by type">
           {FILTERS.map((f) => {
             const n = f === "all" ? products.length : products.filter((p) => p.category === f).length;

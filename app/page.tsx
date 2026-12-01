@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 sm:px-6 md:grid-cols-12 md:gap-6 md:pt-16 lg:px-10">
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 sm:px-6 grid-cols-1 md:grid-cols-12 md:gap-6 md:pt-16 lg:px-10">
         <div className="flex flex-col justify-center md:col-span-6 lg:col-span-5">
           <Reveal>
             <p className="eyebrow">Six formulas · Every batch dated</p>
@@ -116,7 +116,7 @@ export default function Home() {
 
       {/* Read the label */}
       <section id="read-the-label" className="mx-auto mt-32 max-w-7xl scroll-mt-28 px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-6">
+        <div className="grid gap-12 grid-cols-1 md:grid-cols-12 md:gap-6">
           <Reveal className="md:col-span-6">
             <div className="stage relative flex aspect-square items-end justify-center overflow-hidden rounded-sm">
               <ProductVisual product={nia} variant="label" className="mb-[3%] h-[94%] w-auto" />
@@ -150,7 +150,7 @@ export default function Home() {
 
       {/* Set */}
       <section className="mt-32 bg-ink text-paper">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-12 lg:px-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 grid-cols-1 md:grid-cols-12 lg:px-10">
           <Reveal className="md:col-span-5">
             <p className="eyebrow !text-paper/60">{set.code} · Routine set</p>
             <h2 className="display mt-3 text-5xl sm:text-6xl">{set.name}</h2>
@@ -178,7 +178,7 @@ export default function Home() {
 
       {/* Batch log */}
       <section className="mx-auto mt-32 max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-6">
+        <div className="grid gap-10 grid-cols-1 md:grid-cols-12 md:gap-6">
           <Reveal className="md:col-span-4">
             <p className="eyebrow">Batch log</p>
             <h2 className="display mt-3 text-5xl">What&apos;s on the shelf now.</h2>
@@ -186,7 +186,7 @@ export default function Home() {
               Every order ships from the batches below. When a new batch is tested, this table changes.
             </p>
           </Reveal>
-          <Reveal delay={100} className="md:col-span-8">
+          <Reveal delay={100} className="min-w-0 md:col-span-8">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] border-collapse text-left font-mono text-[0.8rem]">
                 <caption className="sr-only">Current batches</caption>

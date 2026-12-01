@@ -4,8 +4,15 @@ import { products } from "../lib/products";
 const PAGES = ["/", "/shop", "/method", "/brand", ...products.map((p) => `/products/${p.slug}`)];
 
 async function noSidewaysScroll(page: Page) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(0);
+  // Compare with the real screen width: a phone browser widens the layout to fit
+  // over-wide content, so scrollWidth vs innerWidth alone can look fine.
+  const r = await page.evaluate(() => ({
+    layout: window.innerWidth,
+    screen: window.screen.width,
+    content: document.documentElement.scrollWidth,
+  }));
+  expect(r.layout, "page is laid out wider than the screen").toBeLessThanOrEqual(r.screen);
+  expect(r.content, "page scrolls sideways").toBeLessThanOrEqual(r.layout);
 }
 
 test.describe("every page", () => {
