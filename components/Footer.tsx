@@ -5,7 +5,7 @@ import { products } from "@/lib/products";
 export function Footer() {
   return (
     <footer className="mt-24 bg-ink text-paper">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-12 lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 grid-cols-1 md:grid-cols-12 lg:px-10">
         <div className="md:col-span-5">
           <Mark size={36} className="text-paper" />
           <p className="display mt-6 max-w-sm text-4xl">If it isn&apos;t on the label, it isn&apos;t in the bottle.</p>

@@ -43,7 +43,7 @@ export default function MethodPage() {
         ))}
       </ol>
 
-      <section className="mt-32 grid gap-12 md:grid-cols-12 md:gap-6">
+      <section className="mt-32 grid gap-12 grid-cols-1 md:grid-cols-12 md:gap-6">
         <Reveal className="md:col-span-5">
           <p className="eyebrow">Claims</p>
           <h2 className="display mt-3 text-5xl sm:text-6xl">What we say, and what we never say.</h2>

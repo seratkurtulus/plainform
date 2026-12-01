@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </ol>
         </nav>
 
-        <div className="mt-6 grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="mt-6 grid gap-10 grid-cols-1 md:grid-cols-12 md:gap-8">
           {/* Gallery */}
           <div className="md:col-span-7">
             <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:gap-3 md:overflow-visible md:px-0">
