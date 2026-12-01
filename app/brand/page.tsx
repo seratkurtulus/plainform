@@ -193,7 +193,7 @@ export default function BrandPage() {
             <li className="rounded-sm border border-line p-6">
               <p className="text-ink">Store</p>
               <p className="mt-2 text-graphite">
-                Next.js, deployed on Vercel with a preview per pull request, Stripe Checkout in test mode, automated
+                Next.js, deployed on Vercel with a preview per pull request, iyzico checkout in its sandbox, automated
                 checks on every change.
               </p>
             </li>
