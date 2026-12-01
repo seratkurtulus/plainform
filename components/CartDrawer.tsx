@@ -188,7 +188,7 @@ export function CartDrawer() {
               </p>
             )}
             <p className="mt-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.06em] text-graphite">
-              Sandbox · Test card 5528 7900 0000 0008 · 12/30 · 123
+              Sandbox · Test card 5400 0100 0000 0004 · 12/30 · 123
             </p>
           </div>
         )}

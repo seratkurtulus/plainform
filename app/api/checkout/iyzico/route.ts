@@ -1,4 +1,4 @@
-import { iyzicoConfigured, iyzicoPost, iyzicoSignatureOk, rawField } from "@/lib/iyzico";
+import { iyzicoConfigured, iyzicoPost, iyzicoSignatureOk, rawField, retrieveSignedValues } from "@/lib/iyzico";
 
 // iyzico's hosted payment page posts the shopper back here with a token.
 // The token alone proves nothing, so we ask iyzico for the result and check its signature
@@ -29,10 +29,7 @@ export async function POST(request: Request) {
     return fail(`payment not successful (${status}/${paymentStatus}) ${rawField(text, "errorMessage")}`);
   }
 
-  const signed = ["paymentStatus", "paymentId", "currency", "basketId", "conversationId", "paidPrice", "price", "token"].map(
-    (f) => rawField(text, f),
-  );
-  if (!iyzicoSignatureOk(signed, rawField(text, "signature"))) return fail("signature mismatch");
+  if (!iyzicoSignatureOk(retrieveSignedValues(text), rawField(text, "signature"))) return fail("signature mismatch");
 
   const ref = encodeURIComponent(rawField(text, "basketId"));
   return Response.redirect(`${origin}/checkout/success?ref=${ref}&provider=iyzico`, 303);

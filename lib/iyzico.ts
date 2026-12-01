@@ -57,6 +57,25 @@ export function rawField(text: string, field: string): string {
   return m[2] !== undefined ? m[2] : m[1];
 }
 
+/**
+ * The values iyzico signs on a checkout-form result, in order. Checked against a real sandbox
+ * payment: prices are signed without trailing zeros ("30.00000000" -> "30"), and conversationId
+ * is empty when the result request didn't send one.
+ */
+export function retrieveSignedValues(text: string): string[] {
+  const num = (v: string) => (v === "" ? "" : String(parseFloat(v)));
+  return [
+    rawField(text, "paymentStatus"),
+    rawField(text, "paymentId"),
+    rawField(text, "currency"),
+    rawField(text, "basketId"),
+    rawField(text, "conversationId"),
+    num(rawField(text, "paidPrice")),
+    num(rawField(text, "price")),
+    rawField(text, "token"),
+  ];
+}
+
 /** iyzico wants prices as strings with at least one decimal: 24 -> "24.0", 23.5 -> "23.5". */
 export function iyzicoPrice(n: number): string {
   const s = parseFloat(n.toFixed(2)).toString();

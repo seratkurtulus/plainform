@@ -1,6 +1,6 @@
 # Plainform — concept store
 
-A complete e-commerce build for a made-up skincare brand: brand kit, store, checkout, SEO and automated checks. Built with Claude Code as a portfolio piece. Nothing is for sale; checkout runs in Stripe test mode.
+A complete e-commerce build for a made-up skincare brand: brand kit, store, checkout, SEO and automated checks. Built with Claude Code as a portfolio piece. Nothing is for sale; checkout runs in the iyzico sandbox.
 
 **Idea:** skincare with the numbers on the label. Every product shows its active percentage, pH, batch and tested date.
 
@@ -12,7 +12,8 @@ A complete e-commerce build for a made-up skincare brand: brand kit, store, chec
 | Packaging renders (SVG, one label system for all packs) | `components/ProductVisual.tsx` |
 | Products, copy and the claims word list | `lib/products.ts` |
 | Bag (saved in the browser, synced across tabs) | `lib/cart.tsx`, `components/CartDrawer.tsx` |
-| Checkout (Stripe Checkout, test keys only) | `app/api/checkout/route.ts` |
+| Checkout: iyzico hosted form (sandbox), Stripe Checkout as a second option; prices set on the server | `app/api/checkout/route.ts`, `lib/iyzico.ts` |
+| Payment confirmation: asks iyzico for the result and checks its signature before the thank-you page | `app/api/checkout/iyzico/route.ts` |
 | SEO: titles, descriptions, canonical URLs, sitemap, robots, Open Graph image, Product structured data | `app/**/page.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` |
 | Real 404 status for unknown products | `proxy.ts` |
 
@@ -35,13 +36,14 @@ npm run dev            # http://localhost:3000
 npm run check          # lint + build + all tests
 ```
 
-Checkout needs a Stripe **test** secret key in `.env.local`:
+Checkout needs iyzico **sandbox** keys in `.env.local` (or a Stripe test key as the alternative):
 
 ```
-STRIPE_SECRET_KEY=sk_test_...
+IYZICO_API_KEY=sandbox-...
+IYZICO_SECRET_KEY=sandbox-...
 ```
 
-The API refuses live keys. Test card: `4242 4242 4242 4242`, any future date, any CVC.
+The code only talks to the iyzico sandbox and refuses live Stripe keys. Prices are in USD, so use iyzico's non-Turkish test card: `5400 0100 0000 0004`, `12/30`, `123`. `node scripts/iyzico-pay.mjs` runs a full sandbox order in a headless browser.
 
 ## Stack
 
