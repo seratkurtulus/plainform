@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3f0ea;
+  --stone: #e7e2d8;
+  --stone-2: #ddd7cb;
+  --ink: #151515;
+  --graphite: #5c5850;
+  --line: #d6cfc2;
+  --signal: #d9542c;
+  --mist: #dfe4e1;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-stone: var(--stone);
+  --color-stone-2: var(--stone-2);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-mist: var(--mist);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), Georgia, serif;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+/* Product stage: the soft stone backdrop the packs stand on */
+.stage {
+  background:
+    radial-gradient(120% 70% at 50% 18%, #f6f3ee 0%, rgba(246, 243, 238, 0) 60%),
+    linear-gradient(180deg, var(--stone) 0%, var(--stone-2) 100%);
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Lift a pack on hover */
+.lift {
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .lift {
+  transform: translateY(-8px);
+}
+
+/* Label ticker */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker 48s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Cart drawer */
+.drawer {
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.scrim {
+  transition: opacity 300ms ease;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.plus-v {
+  transition: transform 250ms ease;
+  transform-origin: center;
+}
+details[open] .plus-v {
+  transform: scaleY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  .lift,
+  .drawer,
+  .scrim {
+    transition: none;
+  }
+}
